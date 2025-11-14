@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Glimmer — Holiday & Christmas Shop</title>
+  <meta name="description" content="Glimmer — festive ornaments, wreaths, lights and gifts handcrafted for the holidays." />
+
+  <!-- Fixed Tailwind CDN configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'lemon': '#DFF261',
+            'glimmer-green': '#0C6B3F'
+          },
+          boxShadow: {
+            'soft-3xl': '0 10px 30px rgba(12,107,63,0.12)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* minor extra styles */
+    .decor-ornament {
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(255,255,255,0) 30%), linear-gradient(135deg, rgba(255,255,255,0.08), rgba(0,0,0,0.02));
+    }
+    .glass {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased leading-relaxed">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-lemon to-glimmer-green flex items-center justify-center shadow-lg">
+            <!-- simple present SVG logo -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+              <rect x="3" y="6" width="18" height="12" rx="2" fill="white"/>
+              <path d="M3 9h18" stroke="#0C6B3F" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="8.5" cy="12" r="1" fill="#0C6B3F"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-bold text-lg text-glimmer-green">Glimmer</span>
+            <div class="text-xs text-gray-500 -mt-1">Holiday Shop</div>
+          </div>
+        </a>
+
+        <!-- Nav -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#shop" class="text-sm font-medium hover:text-glimmer-green">Shop</a>
+          <a href="#collections" class="text-sm font-medium hover:text-glimmer-green">Collections</a>
+          <a href="#about" class="text-sm font-medium hover:text-glimmer-green">About</a>
+          <a href="#journal" class="text-sm font-medium hover:text-glimmer-green">Journal</a>
+          <a href="#contact" class="text-sm font-medium hover:text-glimmer-green">Contact</a>
+        </nav>
+
+        <!-- Action icons -->
+        <div class="flex items-center gap-3">
+          <button id="searchBtn" aria-label="Search" class="p-2 rounded-md hover:bg-gray-100">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#374151" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#374151" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button aria-label="Account" class="p-2 rounded-md hover:bg-gray-100 hidden md:inline-flex">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#374151" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke="#374151" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="cartBtn" aria-label="Cart" class="p-2 rounded-md hover:bg-gray-100 relative">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12z" stroke="#374151" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1" fill="#374151"/><circle cx="18" cy="20" r="1" fill="#374151"/></svg>
+            <span id="cartCount" class="absolute -top-1 -right-1 bg-glimmer-green text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+          </button>
+
+          <!-- mobile menu button -->
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-md hover:bg-gray-100">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="#374151" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-gray-100 bg-white">
+      <div class="px-6 py-4 flex flex-col gap-3">
+        <a href="#shop" class="text-base font-medium">Shop</a>
+        <a href="#collections" class="text-base font-medium">Collections</a>
+        <a href="#about" class="text-base font-medium">About</a>
+        <a href="#journal" class="text-base font-medium">Journal</a>
+        <a href="#contact" class="text-base font-medium">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div id="searchOverlay" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+    <div class="w-full max-w-2xl p-6">
+      <div class="bg-white rounded-xl p-6 shadow-soft-3xl">
+        <div class="flex items-center gap-4">
+          <input id="searchInput" class="flex-1 p-4 rounded-md border border-gray-200" placeholder="Search ornaments, wreaths, lights, gifts..." />
+          <button id="closeSearch" class="px-4 py-2 bg-glimmer-green text-white rounded-md">Search</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <main>
+    <section class="relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-3 bg-lemon/80 px-3 py-1 rounded-full shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 2v6" stroke="#0C6B3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 7h14" stroke="#0C6B3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="text-sm font-medium text-glimmer-green">New: Winter 2025 Collection</span>
+          </div>
+
+          <h1 class="text-4xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            Deck your halls with <span class="text-glimmer-green">Glimmer</span>
+          </h1>
+
+          <p class="text-gray-600 max-w-xl">
+            Handpicked ornaments, cozy wreaths, and warm string lights — thoughtfully made to bring sparkle and calm to every holiday moment. Free gift wrap and express shipping for orders over $50.
+          </p>
+
+          <div class="flex gap-4 items-center">
+            <a href="#shop" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-glimmer-green text-white font-medium shadow hover:translate-y-[-2px] transition-transform">Shop the Collection</a>
+            <a href="#collections" class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gray-200">Explore Collections</a>
+          </div>
+
+          <div class="mt-4 flex items-center gap-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-lemon flex items-center justify-center shadow">🎁</div>
+              <div>
+                <div class="text-sm font-medium">Gift-wrapping</div>
+                <div class="text-xs text-gray-500">Complimentary on select items</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center shadow">🚚</div>
+              <div>
+                <div class="text-sm font-medium">Fast delivery</div>
+                <div class="text-xs text-gray-500">Dispatch in 1–2 business days</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero image / collage -->
+        <div class="relative flex items-center justify-center">
+          <div class="w-full max-w-md rounded-2xl decor-ornament p-6 shadow-lg">
+            <div class="grid grid-cols-2 gap-4">
+              <img src="https://source.unsplash.com/500x500/?christmas,ornament&sig=10" alt="ornament" class="rounded-xl w-full h-40 object-cover shadow-sm"/>
+              <img src="https://source.unsplash.com/500x500/?christmas,wreath&sig=11" alt="wreath" class="rounded-xl w-full h-40 object-cover shadow-sm"/>
+              <img src="https://source.unsplash.com/500x500/?christmas,lights&sig=12" alt="lights" class="rounded-xl w-full h-40 object-cover shadow-sm"/>
+              <div class="rounded-xl w-full h-40 flex items-center justify-center glass">
+                <div class="text-center">
+                  <div class="text-sm text-gray-600">Limited</div>
+                  <div class="text-lg font-semibold text-glimmer-green">Holiday Gift Sets</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- decorative ornaments floating -->
+          <div class="absolute -right-8 -top-6 w-20 h-20 rounded-full bg-lemon/80 flex items-center justify-center shadow-lg">✨</div>
+          <div class="absolute -left-8 bottom-6 w-14 h-14 rounded-full bg-glimmer-green/90 flex items-center justify-center text-white">❄️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collections -->
+    <section id="collections" class="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+      <h2 class="text-2xl font-bold mb-6">Featured Collections</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <a class="group block rounded-2xl overflow-hidden border border-gray-100 p-4 hover:shadow-soft-3xl transition-shadow">
+          <img src="https://source.unsplash.com/600x400/?wreath,christmas" alt="wreath" class="w-full h-40 object-cover rounded-md mb-4"/>
+          <div class="font-semibold">Evergreen Wreaths</div>
+          <div class="text-sm text-gray-500">Classic & handcrafted</div>
+        </a>
+        <a class="group block rounded-2xl overflow-hidden border border-gray-100 p-4 hover:shadow-soft-3xl transition-shadow">
+          <img src="https://source.unsplash.com/600x400/?ornament,glass" alt="ornament" class="w-full h-40 object-cover rounded-md mb-4"/>
+          <div class="font-semibold">Handblown Ornaments</div>
+          <div class="text-sm text-gray-500">Limited colorways</div>
+        </a>
+        <a class="group block rounded-2xl overflow-hidden border border-gray-100 p-4 hover:shadow-soft-3xl transition-shadow">
+          <img src="https://source.unsplash.com/600x400/?lights,christmas" alt="lights" class="w-full h-40 object-cover rounded-md mb-4"/>
+          <div class="font-semibold">Warm String Lights</div>
+          <div class="text-sm text-gray-500">Ambience & low-voltage</div>
+        </a>
+        <a class="group block rounded-2xl overflow-hidden border border-gray-100 p-4 hover:shadow-soft-3xl transition-shadow">
+          <img src="https://source.unsplash.com/600x400/?gift,wrapping" alt="gifts" class="w-full h-40 object-cover rounded-md mb-4"/>
+          <div class="font-semibold">Curated Gift Sets</div>
+          <div class="text-sm text-gray-500">Ready to give</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Product grid (10 products) -->
+    <section id="shop" class="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold">Best sellers</h2>
+        <div class="text-sm text-gray-500">Showing 1–10 of 120</div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- product card template repeated 10 times -->
+        <!-- Each product uses Unsplash source with &sig to vary images -->
+
+        <!-- 1 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?christmas,ornament&sig=1" alt="Glass Bauble" class="w-full h-64 object-cover" />
+            <button data-name="Glass Bauble" data-price="8.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Handblown Glass Bauble</h3>
+            <div class="text-sm text-gray-500">Delicate gold filigree</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$8.99</div>
+              <div class="text-sm text-yellow-500">★★★★☆</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?wreath,door&sig=2" alt="Evergreen Wreath" class="w-full h-64 object-cover" />
+            <button data-name="Evergreen Wreath" data-price="24.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Classic Evergreen Wreath</h3>
+            <div class="text-sm text-gray-500">Hand-tied with ribbon</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$24.99</div>
+              <div class="text-sm text-yellow-500">★★★★★</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?christmas,lights&sig=3" alt="String Lights" class="w-full h-64 object-cover" />
+            <button data-name="Warm String Lights" data-price="14.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Warm Copper String Lights</h3>
+            <div class="text-sm text-gray-500">Battery operated, warm glow</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$14.99</div>
+              <div class="text-sm text-yellow-500">★★★★☆</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?christmas,gift&sig=4" alt="Gift Set" class="w-full h-64 object-cover" />
+            <button data-name="Holiday Gift Set" data-price="39.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Holiday Gift Set — Cocoa + Candle</h3>
+            <div class="text-sm text-gray-500">Cozy & curated</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$39.99</div>
+              <div class="text-sm text-yellow-500">★★★★★</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?christmas,stocking&sig=5" alt="Stocking" class="w-full h-64 object-cover" />
+            <button data-name="Wool Stocking" data-price="12.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Hand-knit Wool Stocking</h3>
+            <div class="text-sm text-gray-500">Cozy, handmade</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$12.99</div>
+              <div class="text-sm text-yellow-500">★★★★☆</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?bauble,green&sig=6" alt="Green Ornament" class="w-full h-64 object-cover" />
+            <button data-name="Forest Bauble" data-price="9.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Forest Green Bauble</h3>
+            <div class="text-sm text-gray-500">Matte finish</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$9.99</div>
+              <div class="text-sm text-yellow-500">★★★★☆</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?christmas,figurine&sig=7" alt="Tree Topper" class="w-full h-64 object-cover" />
+            <button data-name="Star Tree Topper" data-price="16.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Star Tree Topper</h3>
+            <div class="text-sm text-gray-500">Brushed brass</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$16.99</div>
+              <div class="text-sm text-yellow-500">★★★☆☆</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?candle,holiday&sig=8" alt="Scented Candle" class="w-full h-64 object-cover" />
+            <button data-name="Scented Candle" data-price="18.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Fireside Scented Candle</h3>
+            <div class="text-sm text-gray-500">Notes of cedar & orange</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$18.99</div>
+              <div class="text-sm text-yellow-500">★★★★★</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?table,centerpiece&sig=9" alt="Centerpiece" class="w-full h-64 object-cover" />
+            <button data-name="Table Centerpiece" data-price="29.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Festive Table Centerpiece</h3>
+            <div class="text-sm text-gray-500">Gold accents & greens</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$29.99</div>
+              <div class="text-sm text-yellow-500">★★★★☆</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="border rounded-2xl overflow-hidden group">
+          <div class="relative">
+            <img src="https://source.unsplash.com/600x600/?holiday,ornament&sig=10" alt="Mini Tree" class="w-full h-64 object-cover" />
+            <button data-name="Mini Table Tree" data-price="34.99" class="absolute right-3 bottom-3 bg-white px-3 py-1 rounded-full shadow hover:scale-105 add-to-cart">Add</button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold">Mini Table Tree</h3>
+            <div class="text-sm text-gray-500">Spruce with soft lights</div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">$34.99</div>
+              <div class="text-sm text-yellow-500">★★★★☆</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- About + How it works -->
+    <section id="about" class="bg-gray-50 py-12">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-2xl font-bold mb-4">About Glimmer</h3>
+          <p class="text-gray-600">Glimmer started as a small workshop crafting heirloom ornaments. Today we blend traditional methods with sustainable materials — each piece is inspected by hand so your holidays feel intentional and warm.</p>
+
+          <ul class="mt-6 space-y-3 text-gray-700">
+            <li>• Ethically sourced materials</li>
+            <li>• Eco-friendly packaging</li>
+            <li>• Gift-wrapping & personal notes</li>
+          </ul>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <img src="https://source.unsplash.com/600x400/?workshop,crafts" class="w-full h-40 object-cover rounded-lg" />
+          <img src="https://source.unsplash.com/600x400/?artisan,studio" class="w-full h-40 object-cover rounded-lg" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+      <h3 class="text-2xl font-bold mb-6">What customers say</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <blockquote class="p-6 border rounded-2xl">"Absolutely in love with the wreath I ordered — it smelled fresh and looked beautiful." <footer class="mt-4 text-sm text-gray-500">— Asha R.</footer></blockquote>
+        <blockquote class="p-6 border rounded-2xl">"The ornaments arrived perfectly wrapped. Great quality and fast shipping." <footer class="mt-4 text-sm text-gray-500">— Michael T.</footer></blockquote>
+        <blockquote class="p-6 border rounded-2xl">"Beautiful candles and great customer service. Will buy again." <footer class="mt-4 text-sm text-gray-500">— Priya S.</footer></blockquote>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="bg-glimmer-green text-white py-12">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h4 class="text-2xl font-bold">Join the Glimmer list</h4>
+        <p class="mt-2 text-sm opacity-90">Sign up for exclusive drops, pre-sales, and 10% off your first order.</p>
+        <form id="newsletterForm" class="mt-6 sm:flex sm:justify-center gap-3">
+          <input type="email" placeholder="Email address" required class="w-full sm:w-72 p-3 rounded-md text-gray-800" />
+          <button class="mt-3 sm:mt-0 px-6 py-3 bg-lemon text-glimmer-green font-semibold rounded-md">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200 mt-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-full bg-lemon flex items-center justify-center">✨</div>
+          <div>
+            <div class="font-bold text-glimmer-green">Glimmer</div>
+            <div class="text-xs text-gray-500">Holiday Shop</div>
+          </div>
+        </div>
+        <p class="text-sm text-gray-600">Handcrafted holiday decor and gifts made with joy. Free returns within 30 days.</p>
+      </div>
+
+      <div>
+        <h5 class="font-semibold mb-3">Shop</h5>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#shop">All Products</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#about">Sustainability</a></li>
+          <li><a href="#journal">Journal</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-semibold mb-3">Customer</h5>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Gift cards</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-semibold mb-3">Connect</h5>
+        <div class="flex items-center gap-3 mb-3">
+          <a href="#" aria-label="Instagram" class="p-2 rounded-md hover:bg-gray-100"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#374151" stroke-width="1.2"/></svg></a>
+          <a href="#" aria-label="Facebook" class="p-2 rounded-md hover:bg-gray-100"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 3h-3a4 4 0 0 0-4 4v3H8v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="#374151" stroke-width="1.2" fill="none"/></svg></a>
+        </div>
+        <div class="text-sm text-gray-600">Payment methods</div>
+        <div class="flex gap-2 mt-2">
+          <div class="w-10 h-6 bg-gray-100 rounded-sm flex items-center justify-center text-xs">V</div>
+          <div class="w-10 h-6 bg-gray-100 rounded-sm flex items-center justify-center text-xs">M</div>
+          <div class="w-10 h-6 bg-gray-100 rounded-sm flex items-center justify-center text-xs">P</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 text-xs text-gray-500 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div>© <span id="year"></span> Glimmer. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Invisible cart modal -->
+  <div id="cartModal" class="fixed inset-0 bg-black/40 hidden z-50 items-end md:items-center justify-center">
+    <div class="w-full max-w-md bg-white rounded-t-xl md:rounded-xl p-6">
+      <h4 class="font-bold">Your cart</h4>
+      <div id="cartList" class="mt-4 space-y-3 text-sm text-gray-700">Your cart is empty.</div>
+      <div class="mt-6 flex justify-between items-center">
+        <div class="font-semibold">Total: <span id="cartTotal">$0</span></div>
+        <div class="flex gap-2">
+          <button id="closeCart" class="px-3 py-2 border rounded">Continue shopping</button>
+          <button class="px-3 py-2 bg-glimmer-green text-white rounded">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // small interactive behavior: mobile nav, search overlay, cart basic
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileMenuBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+
+    const searchBtn = document.getElementById('searchBtn');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const closeSearch = document.getElementById('closeSearch');
+    searchBtn.addEventListener('click', () => searchOverlay.classList.remove('hidden'));
+    closeSearch.addEventListener('click', () => searchOverlay.classList.add('hidden'));
+
+    // cart
+    const cartBtn = document.getElementById('cartBtn');
+    const cartModal = document.getElementById('cartModal');
+    const closeCart = document.getElementById('closeCart');
+    const cartList = document.getElementById('cartList');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    let cart = [];
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartList.innerHTML = 'Your cart is empty.';
+      } else {
+        cartList.innerHTML = '';
+        cart.forEach((item, i) => {
+          const el = document.createElement('div');
+          el.className = 'flex items-center justify-between';
+          el.innerHTML = `<div>${item.name} <span class="text-gray-500 text-xs">x${item.qty}</span></div><div>$${(item.price * item.qty).toFixed(2)}</div>`;
+          cartList.appendChild(el);
+        });
+      }
+      const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
+      cartTotalEl.textContent = '$' + total.toFixed(2);
+      cartCount.textContent = cart.reduce((s, it) => s + it.qty, 0);
+    }
+
+    cartBtn.addEventListener('click', () => cartModal.classList.toggle('hidden'));
+    closeCart.addEventListener('click', () => cartModal.classList.add('hidden'));
+
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const name = btn.getAttribute('data-name');
+        const price = parseFloat(btn.getAttribute('data-price'));
+        const existing = cart.find(i => i.name === name);
+        if (existing) existing.qty += 1; else cart.push({name, price, qty: 1});
+        renderCart();
+
+        // small feedback animation
+        btn.classList.add('bg-glimmer-green', 'text-white');
+        setTimeout(() => btn.classList.remove('bg-glimmer-green', 'text-white'), 700);
+      });
+    });
+
+    // Newsletter small behavior
+    const newsletterForm = document.getElementById('newsletterForm');
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thanks for subscribing! We\'ll send a welcome code to your inbox.');
+      newsletterForm.reset();
+    });
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Basic keyboard accessibility: Esc closes modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        searchOverlay.classList.add('hidden');
+        cartModal.classList.add('hidden');
+        mobileNav.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
